@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">암밀 (AMMEAL)</string>
+    <string name="widget_description">연암대학교 학생식당 아침·점심·저녁 위젯</string>
+    <string name="widget_label_free">암밀 · 자유 크기 (기본)</string>
+    <string name="widget_label_2x2">암밀 · 2×2 미니</string>
+    <string name="widget_label_3x1">암밀 · 3×1 슬림 바</string>
+    <string name="widget_label_4x1">암밀 · 4×1 와이드 바</string>
+    <string name="widget_label_3x2">암밀 · 3×2 콤팩트</string>
+    <string name="widget_label_4x2">암밀 · 4×2 가로형</string>
+</resources>

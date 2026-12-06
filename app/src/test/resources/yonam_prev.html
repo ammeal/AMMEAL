@@ -1,0 +1,2592 @@
+﻿
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<!-- <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0, user-scalable=yes" /> -->
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maxium-scale=1.0, minimum-scale=1.0, user-scalable=yes">
+	<link rel="stylesheet" href="/mbshome/mbs/kr/css/reset_p.css">
+	<link rel="stylesheet" href="/mbshome/mbs/kr/css/reset_t.css" media="only screen and (max-width:1200px)">
+	<link rel="stylesheet" href="/mbshome/mbs/kr/css/reset_h.css?ver=1" media="only screen and (max-width:767px)">
+<!-- 20230807 favicon 추가 -->
+	<link rel="shortcut icon" href="https://www.yonam.ac.kr/mbshome/mbs/kr/images/favicon.png">
+	<link rel="apple-touch-icon-precomposed" href="https://www.yonam.ac.kr/mbshome/mbs/kr/images/favicon.png">
+<!-- 20230807 favicon 추가 -->
+
+	<!-- <title>목록 < 주간 식단 안내 < 학교 식당 < 대학생활 | 연암대학교</title> -->
+	<title>연암대학교</title>
+	<script type="text/javascript" src="/mbshome/mbs/kr/js/jquery-1.8.2.min.js"></script>
+	<script type="text/javascript" src="/mbshome/mbs/kr/js/left_menu.js"></script>
+	
+	<!-- 20260921 입시 구글 픽셀 설치 -->
+	<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18401848175"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-18401848175'); </script>
+	<!-- 20260921 입시 구글 픽셀 설치 -->
+	
+	<!--[if lt IE 9]>
+		<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js" type="text/javascript"></script>
+		<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/ie7-squish.js" type="text/javascript"></script>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js" type="text/javascript"></script>
+		<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+	<![endif]-->
+	<!-- bxslider -->
+	<script type="text/javascript" src="/mbshome/mbs/kr/js/jquery.bxslider/jquery.bxslider.min.js"></script>
+	<link rel="stylesheet" href="js/jquery.bxslider/jquery.bxslider.css" />
+
+    <script type="text/javascript">
+
+
+	function jf_quiz(configSeq){
+                window.open('/quiz/quizRecordUserView.do?configSeq='+configSeq+'&siteId=kr','quizpop','width=673 height=700 scrollbars=yes');
+        }
+
+	function searchEngine(val){
+
+		if(document.searchForm.qt.value == ""){
+			alert("검색어를 입력하세요.");
+			document.searchForm.qt.focus();
+			if(val=="1"){
+				return;
+			}else{
+				return false;
+			}
+
+		}
+
+		if(val=="1"){
+			document.searchForm.submit();
+		}else{
+			return true;
+		}
+
+	}
+
+    $(document).ready(function() {
+
+		// 메인GNB 메뉴 닫기 버튼
+		(function(){
+			$('#gnbGo > ul > li > a').each(function(index){
+				$(this).attr("data-index",index);
+			});
+			$('.menu_close').each(function(index){
+				$(this).attr("data-index",index);
+			});
+			$('.menu_close').on('click',function(){
+				var $index = $(this).attr('data-index');
+				console.log($index);
+				$('#gnbGo > ul > li > a[data-index='+ $index +']').focus();
+  			    $('.submenu').hide()
+				return false;
+			});
+		})();
+
+		// VISUAL //
+		var sliderVisual = $('.sliderVisual').bxSlider({
+			auto: true        // 자동 실행 여부
+			, speed: 800        // 이동 속도를 설정 1000 -> 1초
+			, pause:	4000	// 각각의 페이지 로딩 속도 1000 -> 1초
+			, moveSlides: 1     // 슬라이드 이동시 개수
+			, minSlides: 1      // 최소 노출 개수
+			, maxSlides: 1      // 최대 노출 개수
+			, slideMargin: 0    // 슬라이드간의 간격
+			, slideWidth: 850   // 슬라이드 너비
+			, autoHover: true   // 마우스 호버시 정지 여부
+			, pager: false      // 현재 위치 페이징 표시 여부 설정
+			, controls: false	// 이전, 다음 버튼 기능 사용여부
+		});
+		$('.sliderControlVisual > li > .btnPrev').click(function() {
+			sliderVisual.goToPrevSlide();
+			return false;
+		});
+		$('.sliderControlVisual > li > .btnNext').click(function() {
+			sliderVisual.goToNextSlide();
+			return false;
+		});
+		$('.sliderControlVisual > li > .btnPause').on('click', function(event) {
+			if ($(this).hasClass('btnPause')) {
+				sliderVisual.stopAuto();
+				$(this).removeClass('btnPause').addClass('btnPlay').text("재생");
+			} else {
+				sliderVisual.startAuto();
+				$(this).removeClass('btnPlay').addClass('btnPause').text("일시정지");
+			}
+			event.preventDefault();
+		});
+		// VISUAL //
+
+		// POPUP ZONE //
+		var sliderPopupZone = $('.sliderPopupZone').bxSlider({
+			auto: true        // 자동 실행 여부
+			, speed: 800        // 이동 속도를 설정 1000 -> 1초
+			, pause:	5000	// 각각의 페이지 로딩 속도 1000 -> 1초
+			, moveSlides: 1     // 슬라이드 이동시 개수
+			, minSlides: 1      // 최소 노출 개수
+			, maxSlides: 1      // 최대 노출 개수
+			, slideMargin: 0    // 슬라이드간의 간격
+//			, slideWidth: 850   // 슬라이드 너비
+			, autoHover: true   // 마우스 호버시 정지 여부
+			, pager: false      // 현재 위치 페이징 표시 여부 설정
+			, controls: false	// 이전, 다음 버튼 기능 사용여부
+			, onSlideAfter: function() {
+				$('.sliderPagerPopupZone > li > a').removeClass('on').eq(sliderPopupZone.getCurrentSlide()).addClass('on');
+			}
+		});
+		$('.sliderPagerPopupZone > li').click(function() {
+			sliderPopupZone.stopAuto();
+			sliderPopupZone.goToSlide($(this).index());
+			return false;
+		});
+		$('.sliderStopPopupZone').on('click', function(event) {
+			if ($(this).hasClass('btnPause')) {
+				sliderPopupZone.stopAuto();
+				$(this).removeClass('btnPause').addClass('btnPlay').text("재생");
+			} else {
+				sliderPopupZone.startAuto();
+				$(this).removeClass('btnPlay').addClass('btnPause').text("일시정지");
+			}
+			event.preventDefault();
+		});
+		// POPUP ZONE //
+
+		// NEWS PLUS+ //
+		var sliderNewsPlus = $('.sliderNewsPlus').bxSlider({
+			auto: true        // 자동 실행 여부
+			, autoControls: true
+			, speed: 800        // 이동 속도를 설정 1000 -> 1초
+			, pause:	2000	// 각각의 페이지 로딩 속도 1000 -> 1초
+			, moveSlides: 1     // 슬라이드 이동시 개수
+			, minSlides: 1      // 최소 노출 개수
+			, maxSlides: 1      // 최대 노출 개수
+			, slideMargin: 0    // 슬라이드간의 간격
+//			, slideWidth: 360   // 슬라이드 너비
+			, autoHover: true   // 마우스 호버시 정지 여부
+			, pager: false      // 현재 위치 페이징 표시 여부 설정
+			, controls: false	// 이전, 다음 버튼 기능 사용여부
+			, onSlideAfter: function() {
+				$('.sliderPagerNewsPlus > li > a').removeClass('on').eq(sliderNewsPlus.getCurrentSlide()).addClass('on');
+			}
+		});
+		$('.sliderPagerNewsPlus > li').on('click', function(event) {
+			sliderNewsPlus.stopAuto();
+			sliderNewsPlus.goToSlide($(this).index());
+			return false;
+		});
+		// NEWS PLUS+ //
+
+		// banner //
+/*
+		var sliderBanner = $('.banner').bxSlider({
+			slideWidth: 150   // 슬라이드 너비
+			, minSlides: 1      // 최소 노출 개수
+			, maxSlides: 7      // 최대 노출 개수
+			, slideMargin: 0    // 슬라이드간의 간격
+			, moveSlider: 1		//
+			, autoHover: true   // 마우스 호버시 정지 여부
+			, pager: false      // 현재 위치 페이징 표시 여부 설정
+			, controls: false	// 이전, 다음 버튼 기능 사용여부
+		});
+		$('.sliverBannerPrevBtn').click(function() {
+			sliderBanner.goToPrevSlide();
+			return false;
+		});
+		$('.sliverBannerNextBtn').click(function() {
+			sliderBanner.goToNextSlide();
+			return false;
+		});
+*/
+
+	});
+    $(document).on("click focusin", ".tabBoard h3 a", function(e){
+		e.preventDefault();
+
+    	$(".tabBoard > ul").hide();
+    	$('.tabBoard .more').hide();
+		$('.tabBoard > h3').removeClass('on');
+
+		$(this).parent().siblings("ul").show();
+		$(this).parent().siblings(".more").show();
+		$(this).parent().addClass('on');
+    });
+	$(function(){
+		var $next   = $('.banner_btn .next'),
+ 		    $prev   = $('.banner_btn .prev'),
+		    $li     = $('.banner ul li'),
+			$length = $li.length; // 8
+
+
+		$('.banner ul li').each(function(i){
+			$(this).attr("data-index",i);
+		});
+
+		$prev.on('click', function(e){
+			e.preventDefault();
+			console.log("prev");
+			$('.banner ul li:last-child').prependTo('.banner ul');
+		});
+
+		$next.on('click', function(e){
+			e.preventDefault();
+			console.log("next");
+			$('.banner ul li:first-child').appendTo('.banner ul');
+		});
+	});
+
+
+	/* // 공지취업 //
+	function viewNotice() {
+		$('.divJobinfo > ul').hide();
+		$('.divJobinfo .more2').hide();
+		$('.divJobinfo > h3').removeClass('on');
+
+		$('.divPNotice > ul').hide();
+		$('.divPNotice .more3').hide();
+		$('.divPNotice > h3').removeClass('on');
+
+
+		$('.divNotice > ul').show();
+		$('.divNotice .more').show();
+		$('.divNotice > h3').addClass('on');
+
+
+	}
+	function viewJobinfo() {
+		$('.divNotice > ul').hide();
+		$('.divNotice .more').hide();
+		$('.divNotice > h3').removeClass('on');
+
+		$('.divPNotice > ul').hide();
+		$('.divPNotice .more3').hide();
+		$('.divPNotice > h3').removeClass('on');
+
+		$('.divJobinfo > ul').show();
+		$('.divJobinfo .more2').show();
+		$('.divJobinfo > h3').addClass('on');
+
+
+	}
+	function viewPNotice() {
+		$('.divNotice > ul').hide();
+		$('.divNotice .more').hide();
+		$('.divNotice > h3').removeClass('on');
+
+		$('.divJobinfo > ul').hide();
+		$('.divJobinfo .more2').hide();
+		$('.divJobinfo > h3').removeClass('on');
+
+		$('.divPNotice > ul').show();
+		$('.divPNotice .more3').show();
+		$('.divPNotice > h3').addClass('on');
+	}
+	function viewCnotice() {
+		$('.divNotice > ul').hide();
+		$('.divNotice .more').hide();
+		$('.divNotice > h3').removeClass('on');
+
+		$('.divJobinfo > ul').hide();
+		$('.divJobinfo .more2').hide();
+		$('.divJobinfo > h3').removeClass('on');
+
+		$('.divCNotice > ul').show();
+		$('.divCNotice .more3').show();
+		$('.divCNotice > h3').addClass('on');
+	}
+	// 공지취업 // */
+
+    </script>
+	<script type="text/javascript">
+	function jf_resLogout(){
+		var con = confirm("로그아웃 하시겠습니까?");
+		if(con){
+			location.href="/cop/member/memberLogout.do?siteId=kr";
+		}
+	}
+	</script>
+	<!-- 24.01.05 반응형이미지맵 추가-->
+	<script type="text/javascript" src="/mbshome/mbs/kr/js/jquery.rwdImageMaps.min.js"></script>
+	<script type="text/javascript">
+	$(document).ready(function() {
+		$('img[usemap]').rwdImageMaps();
+	});
+	</script>
+
+
+
+	<!-- 23.02.28 레이어 팝업 추가 시작 -->
+	<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<style>
+		.ui-widget-content{
+			position: absolute;
+			/* width: 420px; */
+			/* height: 425px; */
+			width: 410px;
+			height: auto;
+			padding: 0.5em;
+			margin: 0px;
+			top: 0px;
+		}
+		#draggable {} /* 레이어 팝업 크기 top left 처음 보여지는 위치 */
+		#draggable2 {left: 50%; top:148px; transform: translateX(-50%); }  /* left: 80px; */    /* 활성화 */
+		#draggable2 .popImg img{width: 100%;}
+		.float_right {float: right; text-decoration:none;}
+		.sizing {width:100%;} /* 전체 영역 */
+		.sizing_left {width:50%; float: left; box-sizing: border-box;} /* 왼쪽 영역 */
+		.sizing_right {width:50%; float:right; box-sizing: border-box;} /* 우측 영역 */
+
+		@media all and (max-width: 600px){
+			.ui-widget-content{width: 80%;}
+		}
+	</style>
+
+  <script type="text/javascript">
+    $( function() {
+	//    openWin('p20230228', 'draggable2');	//	20230224 국가장학금
+    });
+
+
+	  function removeClose(id_s){
+          var elem = document.getElementById(id_s);
+          elem.parentNode.removeChild(elem);
+      }
+
+	   function closeWin(winName, expiredays, id_s) {  /* 레이어팝업 닫기 */
+		setCookie( winName, "done" , expiredays);
+		var obj = eval( "window." + winName );
+		removeClose(id_s);
+	   }
+
+	   function setCookie( name, value, expiredays ) {
+			var todayDate = new Date();
+			todayDate.setDate( todayDate.getDate() + expiredays );
+			document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+	   }
+
+	   function getCookie( name ) {
+		   var nameOfCookie = name + "=";
+		   var x = 0;
+		   while ( x <= document.cookie.length )
+		   {
+			   var y = (x+nameOfCookie.length);
+			   if ( document.cookie.substring( x, y ) == nameOfCookie ) {
+				   if ( (endOfCookie=document.cookie.indexOf( ";", y )) == -1 )
+					   endOfCookie = document.cookie.length;
+				   return unescape( document.cookie.substring( y, endOfCookie ) );
+			   }
+			   x = document.cookie.indexOf( " ", x ) + 1;
+			   if ( x == 0 )
+				   break;
+		   }
+		   return "";
+		}
+
+	function openWin( winName , id_s) {
+
+	   var blnCookie    = getCookie( winName );
+	   var obj = eval( "window." + winName );
+	   if( !blnCookie ) {
+
+		   if(id_s == "draggable2"){
+			 draggable2.style.display = "block";
+		   } 
+
+		//    $( "#" + id_s ).draggable();
+	   }
+	}
+  </script>
+	<!-- 23.02.28 레이어 팝업 추가 끝 -->
+
+
+
+	<script>
+	$(document).ready(function(){
+			$(".jf010904").click(function(){
+				
+					alert('로그인 후 이용가능합니다.');
+				
+			});
+
+/*
+			//페이스북 20191010 갱신
+			(function(){
+				var fb = {};
+<!-- sanitized external script -->
+<!-- sanitized external script -->
+				fb.limit = 10; // 출력 갯수
+				fb.fields = "id%2Cname%2Cposts.limit("+fb.limit+")%7Bfull_picture%2Ccreated_time%2Cmessage%2Cpermalink_url%2Cfrom%7D"
+<!-- sanitized external script -->
+                            
+				            
+<!-- sanitized external script -->
+				fb.result = [];
+				// 페이스북 결과
+				$.getJSON(fb.url).done(function(response){
+					var data = {}; 
+					console.log(response);
+					var num = 0;
+					for(var i=0; i<response.posts.data.length; i++){
+			
+						data.dateDay = response.posts.data[i].created_time.substr(0,10).split("-");
+						data.dateTime = response.posts.data[i].created_time.substr(11,5);
+						data.fromName = (response.posts.data[i].from != undefined) ? response.posts.data[i].from.name : "";
+						data.fromId = (response.posts.data[i].from != undefined) ? response.posts.data[i].from.id : "";
+ 
+						data.link = response.posts.data[i].permalink_url;
+						data.message = (response.posts.data[i].message != undefined) ? response.posts.data[i].message : "";
+						//연암대학교 게시물만 출력
+						if(data.fromId=="131790340363641"){ 
+							if(num<3){ 
+								if(data.message.length>90){
+									data.message = data.message.substr(0,90)+"...";
+								}
+<!-- sanitized external script -->
+								num++;
+							}
+						}
+						
+					}
+				}).complete(function(){
+					for(var key in fb.result){
+						$(fb.groupPath).append(fb.result[key]);
+					}
+				});
+			}()); 
+		}
+	);
+*/
+	</script>
+
+	<!-- Global site tag (gtag.js) - AdWords: 802583570 (2018-08-10)-->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=AW-802583570"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'AW-802583570');
+	</script>
+
+	<script>
+		/* 서브페이지 브라우저 타이틀 */
+		$('document').ready(function(){
+			var depth1 = $('.left_title').text();
+			var depth2 = $('.vNav > ul > li.active > a').text();
+			var depth3 = $('.vNav > ul > li.active > ul > li.active > a').text();;
+			if($('#contents').hasClass('sub')) {
+				document.title = depth1 + ">" + depth2 + ">" + depth3 + " | 연암대학교";
+			}
+		});
+	</script>
+
+
+
+
+</head>
+
+
+<div id="draggable2" class="ui-widget-content" style="z-index: 9999; display: none;"> 
+            <div class="sizing" >
+                <div class="sizing_left">
+                </div>
+                <div class="sizing_right;">
+                    <a href="#"  class="float_right" onclick="removeClose('draggable2'); " title="팝업 닫기">닫기</a>
+                </div>
+            </div>
+			<div class="popImg">
+				 <a href="https://its.yonam.ac.kr/mbshome/mbs/its/subview.do?id=its_060100000000" target="_blank">
+					<img src="http://www.yonam.ac.kr/mbshome/mbs/kr/images/its_popImage.jpg">
+				 </a>
+			</div>
+			</a>
+        	<span style='float: right;'><input type='checkbox' onclick="javascript:closeWin('p20230228', 1, 'draggable2');" alt="팝업 오늘하루 보지 않기" title="팝업 오늘하루 보지 않기">오늘 하루 보지 않기</span>
+			<br/>
+        </div>
+
+<body class="bg_white">
+
+
+<!--바로가기메뉴-->
+<dl class="skipMenu">
+    <dt><strong class="hidden">바로가기 메뉴</strong></dt>
+	<dd><a href="#contentsGo" class="accessibility01">본문 바로가기</a></dd>
+    <dd><a href="#gnbGo" class="accessibility01">주메뉴 바로가기</a></dd>
+</dl>
+<!--바로가기메뉴-->
+
+<!--헤더-->
+<div class="header new_header" id="header" onmouseover="$('.submenu').hide(); return false;">
+    <!--로고-->
+    <h1 class="logo_new"><a id="logo" href="/mbshome/mbs/kr/index.do"><img src="/mbshome/mbs/kr/images/logo.png" alt="연암대학교 로고"></a></h1>
+    <!--로고-->
+    <!--헤더감싸기-->
+    <div class="header_inner new_header_inner">
+        <!--SNS-->
+        <div class="sns">
+            <ul>
+<!-- sanitized external script -->
+                <li><a href="https://www.youtube.com/@yonam_college" target="_blank" title="새창에서 열림" class="ytube">유튜브</a></li>
+            </ul>
+        </div>
+        <!--SNS-->
+        <!--검색-->
+		<form name="searchForm" method="post" action=" https://search.yonam.ac.kr/front/Search.jsp " target="_blank" onSubmit="return searchEngine()">
+			<input type="hidden" name ="menu" value="통합검색">
+
+			<div class="search">
+			  <fieldset>
+					<legend>통합검색</legend>
+					<label for="qt">검색어</label>
+					<input name="qt" id="qt" type="text"  placeholder="검색어를 입력하세요!">
+					<a title="새창" href="javascript:searchEngine(1);">검색</a>
+				</fieldset>
+			</div>
+		</form>
+        <!--검색-->
+        <!--유틸메뉴-->
+        <div class="util_menu">
+            <ul>
+                <li class="m_home"><a href="/mbshome/mbs/kr/index.do">처음으로</a></li>
+                <li class="m_potal"><a href="https://portal.yonam.ac.kr" target="_blank" title="새창에서 열림">연암포털시스템</a></li>
+                <!--<li class="m_sitemap"><a href="#">사이트맵</a></li>-->
+            </ul>
+        </div>
+        <!--유틸메뉴-->
+        <!--영문-->
+		<!-- 20230324 eng 버튼 없애기 요청으로 주석 적용 -->
+        <!-- <div class="eng"><a href="http://eng.yonam.ac.kr" target="_blank" title="새창에서 열림">연암대학교 영문 홈페이지</a></div> -->
+<!-- 		<div class="office365"><a href="/mbshome/mbs/kr/subview.do?id=kr_051201000000" title="오피스365 페이지 이동">오피스365 페이지 이동</a></div> -->
+		<div class="office365"><a href="http://its.yonam.ac.kr/mbshome/mbs/its/index.do" title="전산지원 페이지 이동">전산지원 페이지 이동</a></div>
+        <!--영문-->
+
+	</div>
+	<!--헤더감싸기-->
+</div>
+<!--헤더-->
+
+<!--모바일메뉴열기--><div class="m_menu_open new_m_menu_open"><a href="#" title="메뉴열기" onclick="$('.gnb_wrap, .m_menu_close').show(); return false;"><img src="/mbshome/mbs/kr/images/m_btn_menuopen2.png" alt="메뉴열기"></a></div>
+
+<!--메뉴감싸기-->
+<div class="gnb_wrap">
+    <!--메뉴-->
+    
+
+
+
+
+
+
+
+<div id="gnbGo">  
+	<ul>
+	
+		<li>
+			
+				<a href="#"  title="메뉴열기" onclick="$('.submenu').hide(); $('.submenu1').show(); return false;" >대학소개</a>
+			
+			
+			<div class="submenu submenu1" style="display: none;"> 
+				<ul>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010100000000" >대학소개</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010101000000" >교육이념ㆍ목적ㆍ목표</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010102000000" >교육방침ㆍ교훈ㆍ인재상</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010106000000" >대학비전</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010103000000" >대학특징</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010104000000" >대학현황</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010105000000" >대학연혁</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010108000000" >안전보건경영방침</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010109000000" target='_blank' title='새창' class='new_window' >연암대학교 50년사</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010200000000" >총장실</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010201000000" >인사말</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010202000000" >총장약력</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010203000000" >역대총장</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010300000000" >대학상징</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010301000000" >대학UI</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010302000000" >상징물</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010303000000" >홍보동영상</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010304000000" target='_blank' title='새창' class='new_window' >연암 갤러리</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010305000000" >대학 홍보동영상 다운로드</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010400000000" >대학기구</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010401000000" >대학기구표</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010500000000" >LG연암학원</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010501000000" >LG연암학원</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010503000000" >임원현황</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010502000000" >이사회 공고/이사회 회의록</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010600000000" >스마트 실습시설</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010604000000" >스마트 축산 실습시설</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010605000000" >스마트 원예 실습시설</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010700000000" >캠퍼스 안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010701000000" onclick="window.open(this.href,'','width=1382,height=692,toolbar=no,location=no,status=no,menubar=no,scrollbars=no,resizable=no,left=50,top=50' ); return false;" title='새창' class='new_window' >캠퍼스 맵</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010702000000" >찾아오시는 길</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010800000000" >전화번호안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010801000000" >총장실</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010802000000" >대학본부</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010804000000" >계열/학과</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010806000000" >부설기관</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010807000000" >실습농장</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010900000000" >연암 발전기금</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010901000000" >발전기금 필요성</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010902000000" >발전기금 참여방법</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011000000000" >연암알리미</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011001000000" >예결산공고</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011015000000" >국고사업공고</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011002000000" >대학자체평가</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011017000000" >적립금 적립 및 사용 현황</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011013000000" >회의개최 사전공개</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011003000000" >대학평의원회</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011011000000" >등록금심의위원회</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011014000000" >규정 제·개정 의견수렴</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011006000000" >입찰공고</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011007000000" >개인정보 목적외 이용/제공대장</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011005000000" >이메일무단수집거부</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011010000000" >웹접근성 품질마크</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011016000000" >비공개 대상정보 세부기준</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011012000000" >부가정보</a></li>
+							
+						</ul>
+					
+					</li>
+				
+				</ul>
+				<div class="menu_close"><a href="#" title="메뉴닫기"><img src="/mbshome/mbs/kr/images/btn_menuclose.png" alt="메뉴닫기"></a></div>     
+			</div>
+			
+		</li>
+		
+		<li>
+			
+				<a href="#"  title="메뉴열기" onclick="$('.submenu').hide(); $('.submenu2').show(); return false;" >학과안내</a>
+			
+			
+			<div class="submenu submenu2" style="display: none;"> 
+				<ul>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020100000000" >전체학과소개</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020102000000" >특성화 교육체계</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020101000000" >전체 학과 보기</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020200000000" >전문학사과정</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020201000000" >스마트축산계열</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020208000000" >스마트원예계열</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020205000000" >동물보호계열</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020300000000" >전공심화과정</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020301000000" >스마트축산학과</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020302000000" >스마트원예학과</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020303000000" >동물보호학과</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020400000000" >전문기술석사과정</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020403000000" >차세대농업기술대학원</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020401000000" >스마트축산 전문기술석사과정</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_020402000000" >스마트원예 전문기술석사과정</a></li>
+							
+						</ul>
+					
+					</li>
+				
+				</ul>
+				<div class="menu_close"><a href="#" title="메뉴닫기"><img src="/mbshome/mbs/kr/images/btn_menuclose.png" alt="메뉴닫기"></a></div>     
+			</div>
+			
+		</li>
+		
+		<li>
+			
+				<a href="/mbshome/mbs/kr/subview.do?id=kr_070000000000" target='_blank' title='새창' class='new_window' >대학원</a>
+			
+			
+		</li>
+		
+		<li>
+			
+				<a href="/mbshome/mbs/kr/subview.do?id=kr_030000000000" target='_blank' title='새창' class='new_window' >입학안내</a>
+			
+			
+			<div class="submenu submenu4" style="display: none;"> 
+				<ul>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_030100000000" target='_blank' title='새창' class='new_window' >입학안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_030101000000" target='_blank' title='새창' class='new_window' >입학안내 홈페이지 바로가기</a></li>
+							
+						</ul>
+					
+					</li>
+				
+				</ul>
+				<div class="menu_close"><a href="#" title="메뉴닫기"><img src="/mbshome/mbs/kr/images/btn_menuclose.png" alt="메뉴닫기"></a></div>     
+			</div>
+			
+		</li>
+		
+		<li>
+			
+				<a href="#"  title="메뉴열기" onclick="$('.submenu').hide(); $('.submenu5').show(); return false;" >학사안내</a>
+			
+			
+			<div class="submenu submenu5" style="display: none;"> 
+				<ul>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040100000000" >학사일정</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040101000000" >연암대학교 학사일정</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040200000000" >공지사항</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040201000000" >공지사항</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040202000000" >장학공지</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040300000000" >학사안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040305000000" >새학기 학사안내</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040301000000" >수강신청</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040302000000" >성적평가</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040303000000" >전과(전공변경)/전공배정/휴학/복학</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040304000000" >졸업 및 수료</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040306000000" >학번찾기</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040400000000" >규정집</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040401000000" >연암대학교 규정집</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040500000000" >제증명안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040501000000" >증명서 발급 안내</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040600000000" >장학안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040606000000" >장학수혜확인 조회</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040607000000" >등록금고지서 출력</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040700000000" >학생자치기구</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040701000000" >연암대학교 학생회</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040800000000" >병무 및 예비군안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040801000000" >병무 안내</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040802000000" >예비군 안내</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040803000000" >예비군 게시판</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040804000000" >민방위 안내</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040900000000" >학사 서식 자료실</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_040901000000" >연암대학교 학사 서식 자료실</a></li>
+							
+						</ul>
+					
+					</li>
+				
+				</ul>
+				<div class="menu_close"><a href="#" title="메뉴닫기"><img src="/mbshome/mbs/kr/images/btn_menuclose.png" alt="메뉴닫기"></a></div>     
+			</div>
+			
+		</li>
+		
+		<li>
+			
+				<a href="#"  title="메뉴열기" onclick="$('.submenu').hide(); $('.submenu6').show(); return false;" >대학생활</a>
+			
+			
+			<div class="submenu submenu6" style="display: none;"> 
+				<ul>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050100000000" >연암 뉴스레터 / 연암In</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050101000000" >YONAM NEWSLETTER</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050103000000" target='_blank' title='새창' class='new_window' >Newsletter EBook</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050102000000" >연암In</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050200000000" >뉴스플러스</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050201000000" >NEWS+</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050202000000" >언론 속의 연암</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050300000000" >학과소식</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050301000000" >계열소식</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050400000000" >창.취업정보</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050401000000" >창.취업정보</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051400000000" >학생상담</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051401000000" >학생상담실</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051402000000" >인권센터/성희롱⋅성폭력상담소</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051403000000" >장애학생지원센터</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050500000000" >학교 식당</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050501000000" >주간 식단 안내</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050600000000" >기숙사 안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050601000000" >학생생활관(상남숙사) 안내</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051300000000" >학생편의시설</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051301000000" >도서관</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051302000000" >학생생활관(상남숙사)</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051303000000" >연암피트니스센터</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051304000000" >학생식당</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051305000000" >연암라운지</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051306000000" >편의점</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051307000000" >연암가든ㆍ연암카페(북카페)</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051308000000" >예빈관</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051309000000" >인화관</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051310000000" >대운동장ㆍ소운동장</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051311000000" >야외공연장(노천극장)</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051312000000" >학생라운지</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051313000000" >보건실</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051314000000" >상담실, 창업카페</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051315000000" >학생주차장</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050900000000" >학생 관련 행사</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050901000000" >수향축제</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050902000000" >연암종합체전</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_050903000000" >국화전시회</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051200000000" >학생서비스</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051202000000" >설문 조사</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051500000000" >안전/보건 안내</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051503000000" >개인형 이동장치</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051501000000" >재난대응 행동요령</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051502000000" >코로나19 대응</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051100000000" >이벤트</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051101000000" >연암 퀴즈</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051000000000" target='_blank' title='새창' class='new_window' >동문회</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051001000000" target='_blank' title='새창' class='new_window' >동문회 홈페이지 바로가기</a></li>
+							
+						</ul>
+					
+					</li>
+				
+					<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051600000000" >평생교육원</a>
+					
+						<ul>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051601000000" >농업교육사업</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051602000000" >귀농귀촌사업</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051603000000" >치유농업사업</a></li>
+							
+							<li><a href="/mbshome/mbs/kr/subview.do?id=kr_051604000000" >매치업사업</a></li>
+							
+						</ul>
+					
+					</li>
+				
+				</ul>
+				<div class="menu_close"><a href="#" title="메뉴닫기"><img src="/mbshome/mbs/kr/images/btn_menuclose.png" alt="메뉴닫기"></a></div>     
+			</div>
+			
+		</li>
+		
+		
+	
+	</ul>
+</div>
+
+    <!--메뉴--> 
+</div>
+<!--메뉴감싸기-->
+
+<!--모바일메뉴닫기--><div class="m_menu_close"><a href="#" title="메뉴닫기" onclick="$('.gnb_wrap, .m_menu_close').hide(); return false;"><img src="/mbshome/mbs/kr/images/m_btn_menuclose.png" alt="메뉴닫기"></a></div>
+
+
+
+<!--레드BG--><div class="sub_top_bg_p"></div>	
+
+
+
+
+<!--컨텐츠-->
+<div id="contents" class="sub">
+	<div class="sub_contents_wrap">
+	<!--컨텐츠영역-->
+    <div class="sub_contents_wrap_inner">
+
+	<!--좌측-->
+	
+
+
+
+
+<!--타이틀-->
+<div class="con_left">
+<div class="left_title">대학생활</div>
+	<div class="vNav">
+	<ul>
+	
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050100000000"  >연암 뉴스레터 / 연암In</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050101000000"  >YONAM NEWSLETTER</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050103000000" target='_blank' title='새창' class='new_window'  >Newsletter EBook</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050102000000"  >연암In</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050200000000"  >뉴스플러스</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050201000000"  >NEWS+</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050202000000"  >언론 속의 연암</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050300000000"  >학과소식</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050301000000"  >계열소식</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050400000000"  >창.취업정보</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050401000000"  >창.취업정보</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051400000000"  >학생상담</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051401000000"  >학생상담실</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051402000000"  >인권센터/성희롱⋅성폭력상담소</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051403000000"  >장애학생지원센터</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050500000000"   class='on' >학교 식당</a> 
+			
+				<ul>
+				
+					<li  class='active' >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050501000000"   class='on' >주간 식단 안내</a>
+						
+						
+							
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050600000000"  >기숙사 안내</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050601000000"  >학생생활관(상남숙사) 안내</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051300000000"  >학생편의시설</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051301000000"  >도서관</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051302000000"  >학생생활관(상남숙사)</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051303000000"  >연암피트니스센터</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051304000000"  >학생식당</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051305000000"  >연암라운지</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051306000000"  >편의점</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051307000000"  >연암가든ㆍ연암카페(북카페)</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051308000000"  >예빈관</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051309000000"  >인화관</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051310000000"  >대운동장ㆍ소운동장</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051311000000"  >야외공연장(노천극장)</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051312000000"  >학생라운지</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051313000000"  >보건실</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051314000000"  >상담실, 창업카페</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051315000000"  >학생주차장</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_050900000000"  >학생 관련 행사</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050901000000"  >수향축제</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050902000000"  >연암종합체전</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_050903000000"  >국화전시회</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051200000000"  >학생서비스</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051202000000"  >설문 조사</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051500000000"  >안전/보건 안내</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051503000000"  >개인형 이동장치</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051501000000"  >재난대응 행동요령</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051502000000"  >코로나19 대응</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051100000000"  >이벤트</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051101000000"  >연암 퀴즈</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051000000000" target='_blank' title='새창' class='new_window'  >동문회</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051001000000" target='_blank' title='새창' class='new_window'  >동문회 홈페이지 바로가기</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+		<li>
+			<a href="/mbshome/mbs/kr/subview.do?id=kr_051600000000"  >평생교육원</a> 
+			
+				<ul>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051601000000"  >농업교육사업</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051602000000"  >귀농귀촌사업</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051603000000"  >치유농업사업</a>
+						
+					</li>
+				
+					<li >
+						<a href="/mbshome/mbs/kr/subview.do?id=kr_051604000000"  >매치업사업</a>
+						
+					</li>
+				
+				</ul>
+				
+			
+		</li>
+		
+	</ul>
+	</div>
+</div>
+<!--사이드메뉴-->
+	<!--좌측-->
+
+
+	<script type="text/javascript" src="/mbshome/mbs/ipsi/js/jquery.printElement.min.js"></script>
+	<script type='text/javascript'>
+
+	function printByJquery(options) {
+		$("#sCont").printElement(options);
+	}
+	function jf_print() {
+		printByJquery({
+			printMode: 'popup', //팝업설정 popup = 팝업창 , iframe = iframe
+			overrideElementCSS: ['/mbshome/mbs/kr/css/develope_p.css', { href: '/mbshome/mbs/kr/css/develope_p.css', media: 'print'}], //css경로
+			styleToAdd:'width:100%; height:100%;',
+			pageTitle:'연암대학교', //팝업 타이틀
+			leaveOpen: true //false = 인쇄후 창닫기
+		});
+	}
+					
+	</script><noscript></noscript>
+
+	<!--우측-->
+	<div class="con_right" id="contentsGo">
+
+    <div class="location_print">
+		<div class="location">
+			
+		      
+
+	 <a href="/" class="home">홈</a><a>대학생활<span class='naviSpan'> > </span></a><a>학교 식당<span class='naviSpan'> > </span></a><span>주간 식단 안내</span>	
+
+		</div>
+        <!--<div class="print"><a title="새창" href="javascript:jf_print();">인쇄하기</a></div>-->
+    </div>
+	
+    <!--타이틀-->
+    <div class="title_wrap">
+		<h2>주간 식단 안내</h2>
+        <!--<p><span class="brH">국내&nbsp;&nbsp;최고의&nbsp;&nbsp;차세대농업기술&nbsp;&nbsp;선도대학!&nbsp;&nbsp;&nbsp;</span>연암대학교가&nbsp;&nbsp;만들어갑니다.</p>-->
+		<p>국내&nbsp;&nbsp;최고의&nbsp;&nbsp;차세대농업기술&nbsp;&nbsp;선도대학!&nbsp;&nbsp;&nbsp;연암대학교가&nbsp;&nbsp;만들어갑니다.</p>
+	</div>
+    <!--타이틀-->
+			
+<div class="con_wrap" id="sCont">
+<!--내용시작-->
+	
+
+
+<!-- <script type="text/javascript" src="/mbshome/Web-home/manager/js/jquery-1.4.2.min.js"></script> -->
+
+
+
+<script type="text/javascript">
+function jf_preWeekSDay(){
+	var sday_temp = jf_preWeekCal('2026-11-23');
+	var eday_temp = jf_preWeekCal('2026-11-29');
+	$("#firstWeekDay").val(sday_temp);
+	$("#lastWeekDay").val(eday_temp);
+	$("#res_frm").submit();
+}
+
+function jf_nextWeekSDay(){
+	var sday_temp = jf_nextWeekCal('2026-11-23');
+	var eday_temp = jf_nextWeekCal('2026-11-29');
+	$("#firstWeekDay").val(sday_temp);
+	$("#lastWeekDay").val(eday_temp);
+
+	$("#res_frm").submit();
+}
+
+function jf_preWeekCal(day_val){
+	var selectSDate = day_val;
+
+	var final_s_year = 0;
+	var final_s_month = 0;
+	var final_s_day = 0;
+
+	var sdate_temp = selectSDate.split("-");
+	var s_year = Number(sdate_temp[0]);
+	var s_month = Number(sdate_temp[1]);
+	var s_day = Number(sdate_temp[2]);
+
+	var mon = [31,28,31,30,31,30,31,31,30,31,30,31];
+	// 윤년이면 2월 날수를 29로...
+	if ((s_year % 4 == 0 && s_year % 100 != 0) || s_year % 400 == 0){
+		mon[1] = 29;
+	}else{
+		mon[1] = 28;
+	}
+
+	if(s_day -7 > 0 ){
+		final_s_year = s_year;
+		final_s_month = s_month;
+		final_s_day = s_day -7;
+	}else{
+		if(s_month == 1){
+			final_s_year = s_year -1;
+			final_s_month = 12;
+			s_month = 12;
+			if ((final_s_year % 4 == 0 && final_s_year % 100 != 0) || final_s_year % 400 == 0){
+				mon[1] = 29;
+			}else{
+				mon[1] = 28;
+			}
+			final_s_day = (s_day-7) + mon[s_month-1];
+
+		}else{
+			final_s_year = s_year;
+			final_s_month = s_month-1;
+			final_s_day = (s_day-7) + mon[s_month-2];
+		}
+	}
+
+
+	if(final_s_month <10){
+		final_s_month = "0"+final_s_month;
+	}
+	if(final_s_day <10){
+		final_s_day = "0"+final_s_day;
+	}
+	return final_s_year+"-"+final_s_month+"-"+final_s_day;
+}
+
+function jf_nextWeekCal(day_val){
+	var selectSDate = day_val;
+	var final_s_year = 0;
+	var final_s_month = 0;
+	var final_s_day = 0;
+
+	var sdate_temp = selectSDate.split("-");
+	var s_year = Number(sdate_temp[0]);
+	var s_month = Number(sdate_temp[1]);
+	var s_day = Number(sdate_temp[2]);
+
+	var mon = [31,28,31,30,31,30,31,31,30,31,30,31];
+	// 윤년이면 2월 날수를 29로...
+	if ((s_year % 4 == 0 && s_year % 100 != 0) || s_year % 400 == 0){
+		mon[1] = 29;
+	}else{
+		mon[1] = 28;
+	}
+
+	if( (s_day +7) <= mon[s_month-1] ){
+		final_s_year = s_year;
+		final_s_month = s_month;
+		final_s_day = s_day + 7;
+	}else{
+		if(s_month == 12){
+			final_s_year = s_year +1;
+			final_s_month = 1;
+			s_month = 1;
+			final_s_day = (s_day+7) - mon[s_month-1];
+
+		}else{
+			final_s_year = s_year;
+			final_s_month = s_month+1;
+			final_s_day =  (s_day+7) - mon[s_month-1] ;
+		}
+	}
+
+
+	if(final_s_month <10){
+		final_s_month = "0"+final_s_month;
+	}
+	if(final_s_day <10){
+		final_s_day = "0"+final_s_day;
+	}
+	return final_s_year+"-"+final_s_month+"-"+final_s_day;
+}
+</script>
+
+
+
+
+
+
+
+
+
+<form id="res_frm" action="/user/restaurantMenList.do">
+	<input type="hidden" name="siteId" value="kr"/>
+	<input type="hidden" name="configIdx" value="418593"/>
+	<input type="hidden" name="firstWeekDay" id="firstWeekDay" value="2026-11-23"/>
+	<input type="hidden" name="lastWeekDay" id="lastWeekDay" value="2026-11-29"/>
+	<input type="hidden" name="id" value="kr_050501000000"/>
+	<input type="hidden" name="parent" value=""/>
+</form>
+	
+
+	<!--콘트롤-->
+	<div class="schedule">
+		<div class="scheControl">
+			<span><a href="javascript:jf_preWeekSDay();" class="prev">이전</a></span>
+			<span class="date">2026-11-23 ~ 2026-11-29</span>
+			<span><a href="javascript:jf_nextWeekSDay();" class="next">다음</a></span>
+		</div>
+	</div>
+	<!--콘트롤-->
+
+	
+		
+			
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+			<link rel="stylesheet" href="/mbshome/mbs/kr/css/develope_p.css" media="only screen and (max-width:767px)">
+
+    
+    
+<div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 23일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="5" scope="col" class=""><span>月</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">23</span></th><th rowspan="2" class="">
+
+조식<br></th><td class="left" colspan="2"><div>고등어구이,쌀밥,콩나물국,연근조림,돌나물*초고추장,배추김치,딸기우유</div></td></tr><tr><td class="left" colspan="2"><p>포테이토치즈샌드위치,브로콜리스프,양배추샐러드,콘시리얼*우유,삶은계란</p></td></tr><tr><th rowspan="2" scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>제육떡볶음,쌀밥,시금치국,호박볶음,고들빼기무침,배추김치</div></td></tr><tr><td class=""><p>&nbsp;</p></td><td class="left"><p>마라샹궈덮밥,꽃빵연유튀김,맑은우동국물,단무지</p></td></tr><tr><th scope="col" rowspan="2" style="" class="">
+
+석식
+</th><td class="left" colspan="2"><div>순두부찌개,쌀밥,언양식바싹불고기,마늘쫑볶음,양념고추지,배추김치</div></td></tr><tr><th scope="col" class=""><p>&nbsp;</p></th><td class="left" colspan="2"><p>온메밀소바,치즈카츠,단무지</p></td></tr><tr><th scope="col" colspan="4" style="" class=""><p>쌀: 국내산</p><p>배추김치(배추:국내산,고춧가루:중국산)</p><p>두부류,콩비지(콩:외국산)</p></th></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 24일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="5" scope="col" class=""><span>火</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">24</span></th><th rowspan="2" class="">
+
+조식<br></th><td class="left" colspan="2"><div>후랑크야채볶음,쌀밥,시래기국,땅콩조림,청경채겉절이,배추김치,두유</div></td></tr><tr><td class="left" colspan="2"><p>모카소보로스틱,단호박스프,양상추샐러드,콘시리얼*우유,후랑크소세지*케찹</p></td></tr><tr><th rowspan="2" scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>동그랑땡전,쌀밥,닭개장,명엽채볶음,상추겉절이,배추김치</div></td></tr><tr><td class=""><p>&nbsp;</p></td><td class="left"><p>짜장면,군만두,맑은우동국물,단무지</p></td></tr><tr><th scope="col" rowspan="2" style="" class="">
+
+석식
+</th><td class="left" colspan="2"><div>우삼겹고추장찌개,쌀밥,사각어묵볶음,숙주나물무침,깻잎지무침,배추김치</div></td></tr><tr><th scope="col" class=""><p>&nbsp;</p></th><td class="left" colspan="2"><p>참치마요덮밥,맑은어묵국물,배추김치,요구르트</p></td></tr><tr><th scope="col" colspan="4" style="" class=""><p>쌀: 국내산</p><p>배추김치(배추:국내산,고춧가루:중국산)</p><p>두부류,콩비지(콩:외국산)</p></th></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 25일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="5" scope="col" class=""><span>水</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">25</span></th><th rowspan="2" class="">
+
+조식<br></th><td class="left" colspan="2"><div>치킨너겟*머스타드s,쌀밥,오징어무국,가지볶음,갓절임,배추김치,초코우유</div></td></tr><tr><td class="left" colspan="2"><p>단팥빵,야채스프,양배추샐러드,콘시리얼*우유,삶은계란</p></td></tr><tr><th rowspan="2" scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>돼지국밥,쌀밥,브로콜리*초고추장,부추양파무침,깍두기</div></td></tr><tr><td class=""><p>&nbsp;</p></td><td class="left"><p>김밥볶음밥,핫도그*케찹,맑은우동국물,배추김치</p></td></tr><tr><th scope="col" style="" rowspan="2" class="">
+
+석식
+</th><td class="left" colspan="2"><div>섭산적구이,쌀밥,미역국,콩조림,오이양파무침,배추김치</div></td></tr><tr><th scope="col" class=""><p>&nbsp;</p></th><td class="left" colspan="2" style=""><p>마파두부덮밥,사모사,쌀국수육수,단무지</p></td></tr><tr><th scope="col" colspan="4" style="" class=""><p>쌀: 국내산</p><p>배추김치(배추:국내산,고춧가루:중국산)</p><p>두부류,콩비지(콩:외국산)</p></th></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 26일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="5" scope="col" class=""><span>木</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">26</span></th><th rowspan="2" class="">
+
+조식<br></th><td class="left" colspan="2"><div>오징어떡볶음,쌀밥,유채국,우엉조림,세발나물겉절이,배추김치,두유</div></td></tr><tr><td class="left" colspan="2"><p>소보로빵,쇠고기스프,양상추샐러드,콘시리얼*우유,후랑크소세지*케찹</p></td></tr><tr><th rowspan="2" scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>김치전,쌀밥,양지탕,멸치볶음,봄동겉절이,깍두기</div></td></tr><tr><td class=""><p>&nbsp;</p></td><td class="left"><p>닭갈비마제소바,맑은우동국물,단무지</p></td></tr><tr><th scope="col" rowspan="2" style="" class="">
+
+석식
+</th><td class="left" colspan="2"><div>시래기해장국,쌀밥,소세지전,어채볶음,치커리무침,깍두기</div></td></tr><tr><th scope="col" class=""><p>&nbsp;</p></th><td class="left" colspan="2"><p>쇠고기쌀국수,지마구,단무지</p></td></tr><tr><th scope="col" colspan="4" style="" class=""><p>쌀: 국내산</p><p>배추김치(배추:국내산,고춧가루:중국산)</p><p>두부류,콩비지(콩:외국산)</p></th></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 27일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="5" scope="col" class=""><span>金</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">27</span></th><th rowspan="2" class="">
+
+조식<br></th><td class="left" colspan="2">
+순대강정,쌀밥,볶음해장국,무나물볶음,마늘쫑무침,배추김치,사과드링크
+</td></tr><tr><td class="left" colspan="2"><p>self-토스트,감자스프,양배추샐러드,콘시리얼*우유,삶은계란</p></td></tr><tr><th rowspan="2" scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>부추계란찜,쌀밥,된장찌개,미니새송이버섯볶음,산고추지,배추김치</div></td></tr><tr><td class=""><p>&nbsp;</p></td><td class="left"><p>우동,충무김밥,단무지</p></td></tr><tr><th scope="col" style="" rowspan="2" class="">
+
+석식
+</th><td class="left" colspan="2" style="">
+치즈포크볼조림,쌀밥,어묵국,건파래볶음,고춧잎무침,배추김치
+</td></tr><tr><th scope="col" class=""><p>&nbsp;</p></th><td class="left" colspan="2" style=""><p>함박스테이크,쌀밥,맑은어묵국물,삼색샐러드,오이피클,휘낭시에</p></td></tr><tr><th scope="col" colspan="4" style="" class=""><p>쌀: 국내산</p><p>배추김치(배추:국내산,고춧가루:중국산)</p><p>두부류,콩비지(콩:외국산)</p></th></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 28일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="3" scope="col" class=""><span>土</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">28</span></th><th class="">
+
+조식<br></th><td class="left" colspan="2"><div>메밀전병,쌀밥,김치국,도시락김,참나물겉절이,깍두기,초코우유</div></td></tr><tr><th scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>경상도식쇠고기무국,쌀밥,카레두부조림,미역줄기볶음,오복채무침,배추김치</div></td></tr><tr><th scope="col" class="">
+
+석식
+</th><td class="left" colspan="2"><div>양푼비빔밥,맑은우동국물,배추김치,단무지</div></td></tr></tbody></table>
+    </div><div class="restaurant_menu">
+    
+<table><caption class="sty01">11월 29일 식단 안내표 - 요일, 조식, 중식, 석식으로 구성</caption><colgroup><col width="10%"><col width="10%"><col width="10%"><col width="70%"></colgroup><tbody><tr><th rowspan="3" scope="col" class=""><span>日</span><br><span  style="font-size:13px">11</span>/<span  style="font-size:13px">29</span></th><th class="">
+
+조식<br></th><td class="left" colspan="2"><div>잡채완자조림,쌀밥,들깨무채국,도시락김,오이고추무침,배추김치,사과드링크</div></td></tr><tr><th scope="col" class="">
+
+중식
+</th><td class=""><p>&nbsp;</p></td><td class="left"><div>잔치국수,야채튀김*양념장,배추김치,단무지</div></td></tr><tr><th scope="col" class="">
+
+석식
+</th><td class="left" colspan="2"><div>제육고추장볶음,쌀밥,근대국,볼어묵볶음,얼갈이겉절이,깍두기</div></td></tr></tbody></table>
+    </div><p>&nbsp;</p>
+		
+		
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			
+
+		</div><!--내용끝-->
+			
+			<!-- DB단에서 뿌려줄것 -->
+			<!-- 담당자 공통모듈 start -->
+			
+	
+			
+				<!-- //담당자 공통모듈 end -->
+
+		</div><!--우측-->   
+	</div><!--컨텐츠영역-->
+</div>
+</div><!--바디-->
+
+
+
+
+<div class="box-banner">
+	<div class="container">
+		<div class="list-banner">
+			<ul id="slide-banner">
+				<li class="icon1"><a href="http://www.lg.co.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner1.png" alt="LG"></a></li>
+				<li class="icon2"><a href="http://foundation.lg.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner2.png" alt="LG 연암학원"></a></li>
+				<li class="icon3"><a href="http://www.lg.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner3.png" alt="LG 상남도서관"></a></li>
+				<li class="icon4"><a href="http://www.academyinfo.go.kr/popup/pubinfo1690/list.do?schlId=0000512" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_04.png" alt="대학정보공시"></a></li>
+				<li class="icon5"><a href="http://www.kcce.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner5.png" alt="한국전문대학교육협의회"></a></li>
+				<li class="icon6"><a href="http://www.moe.go.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_06.png" alt="교육부"></a></li>
+				<li class="icon7"><a href="http://www.kcue.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner7.png" alt="한국대학교육협의회"></a></li>
+				<li class="icon8"><a href="http://support.kasfo.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/icon_banner7-1.png" alt="고등교육 재정정보 종합관리기관 대학재정회계센터"></a></li>
+				<li class="icon9"><a href="http://msds.kosha.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_08.png" alt="안전보건공단 화학물질정보"></a></li>
+				<li class="icon10"><a href="http://www.kosaf.go.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_09.png" alt="푸른등대 한국장학재단"></a></li>
+				<li class="icon11"><a href="http://www.rhof.or.kr/" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_10.png" alt="KRA와 함께하는 농어촌 희망재단"></a></li>
+				<li class="icon12"><a href="http://www.yonam.ac.kr/mbshome/mbs/yonamlinc3/index.do" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_11.png" alt="연암대 링크3.0사업단"></a></li>
+				<!-- <li class="icon12"><a href="http://www.yonam.ac.kr/mbshome/mbs/yonamlinc/index.do" target="_blank" title="새창열림"><img src="/mbshome/mbs/kr/images/banner_11.png" alt="연암대 링크사업단"></a></li> -->
+			</ul>	
+			<div class="arrows">
+				<button class="prev">
+					<span class="hidden">이전 항목 보기</span>
+				</button>
+				<button class="slick-toggle ing">
+					<span class="hidden">배너 멈추기</span>
+				</button>
+				<button class="next">
+					<span class="hidden">다음 항목 보기</span>				
+				</button>
+<!-- 				<input type="button" class="prev" value="">
+				<input type="button" class="slick-toggle" value="">
+				<input type="button" class="next" value=""> -->
+			</div>
+			<!-- <a href="#top" class="btn_top_go">위로이동</a> -->
+		</div>
+	</div>
+</div>
+
+<div class="box-footer">
+	<div class="container">
+		<div class="bottom-menu">
+			<ul>
+				<li><a href="/mbshome/mbs/kr/subview.do?id=kr_010702020000">찾아오시는 길</a></li>
+				<li><a href="/user/boardList.do?handle=17817&siteId=kr&id=kr_011001000000">예결산공고</a></li>
+				<li><a href="http://portal.yonam.ac.kr/" target="_blank" title="새창알림" class="private">교육비납입증명서</a></li>
+				<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011008000000">영상기기운영방침</a></li>
+				<li><a href="/user/boardList.do?handle=157174&siteId=kr&id=kr_011007000000">개인정보 목적외이용</a></li>
+				<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011004000000" class="private">개인정보처리방침</a></li>
+				<li><a href="/mbshome/mbs/kr/subview.do?id=kr_011005000000">이메일무단수집거부</a></li>
+			</ul>
+			
+		</div>
+		
+		<div class="address">
+			(31005)<br class="nobr"> 충청남도 천안시 서북구 성환읍 연암로 313 연암대학교<br>
+			TEL: (041)-580-1114  /  FAX : (041)-581-0401<br>
+			Copyright (C) 2015 Yonam College,<br class="nobr">All rights reserved.
+		</div>
+		<div class="quick-etc">
+			<div class="item1">
+				<div class="etc-login">
+				
+					<a href="/yonam/memberLoginForm.do?siteId=kr&id=kr_060100000000" title="새창에서 열림">로그인</a> 
+					 
+					
+				</div>
+				<div class="etc-wa">
+					<a href="/mbshome/mbs/kr/subview.do?id=kr_011010000000">
+						<span class="hidden">웹접근성 인증마크</span>
+					</a>
+				</div>
+			</div>
+			<a href="#top" class="btn_top_go">위로이동</a>	 
+			<div class="item2">
+				<div class="qr-code">
+					<span class="hidden">연암대학교 QR코드(http://www.yonam.ac.kr)</span>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<!-- Slick Slider -->
+<script type="text/javascript" src="/mbshome/mbs/kr/js/slick.min.js"></script>
+<!-- Scroll -->
+<script type="text/javascript" src="/mbshome/mbs/kr/js/nicescroll.min.js"></script>
+
+<!-- 2018.02.07 추가 -->
+<script>
+	var k2Func = {
+		//취업정보,입찰공고,장학공지 최신글 탭 토글
+		setBoardLatest:function(a,b){
+			$(a).click(function(){
+				$(a).removeClass('on');
+				$(this).addClass('on');
+				$(b).removeClass('on');
+				$(this).siblings(b).addClass('on');
+			});
+		},
+		//연암 User Menu 탭 토글
+		// setUserMenu('.tab-user-menu','.pos-user-menu');
+		setUserMenu:function(a,b){
+			$(a).click(function(){
+				$(a).removeClass('on');
+				$(this).addClass('on');
+				$(b).removeClass('on');
+				$(this).next(b).addClass('on');
+			});
+			$(a).focus(function(){
+				$(a).removeClass('on');
+				$(this).addClass('on');
+				$(b).removeClass('on');
+				$(this).next(b).addClass('on');
+			});
+
+		},
+		//SNS 탭 토글
+		setSnsShow:function(a,b){
+			$(a).click(function(){
+				$('.box-commu .border-sns .tab-sns a.on').removeClass('on');
+				$(this).addClass('on');
+				$('.box-commu .border-sns .con-sns').removeClass('on');
+				$(this).siblings(b).addClass('on');
+			});
+		},
+		//메인 비주얼 슬라이드
+		slideVisual:function(){
+			var btnPrev = '.box-visual .ctr-visual button.prev';
+			var btnNext = '.box-visual .ctr-visual button.next';
+			var btnStop = '.box-visual .ctr-visual button.stop';
+			var btnPlay = '.box-visual .ctr-visual button.play';
+
+			$('#slide-visual').slick({
+				slidesToShow: 1,
+				slidesToScroll: 1,
+				autoplay: true,
+				autoplaySpeed: 3000,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				fade: true,
+				prevArrow: $(".info-depart .arrows .prev"),
+				nextArrow: $(".info-depart .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+			$(btnPrev).click(function(){
+			 	$("#slide-visual").slick('slickPrev');
+			});
+			$(btnNext).click(function(){
+			 	$("#slide-visual").slick('slickNext');
+			});
+			$(btnStop).click(function(){
+				$(this).hide();
+				$(btnPlay).show();
+			 	$("#slide-visual").slick('slickPause');
+			});
+			$(btnPlay).click(function(){
+				$(this).hide();
+				$(btnStop).show();
+			 	$("#slide-visual").slick('slickPlay');
+			});
+		},
+		//팝업존 슬라이드
+		slidePopupZone:function(){
+			var btnStop = '.box-popupzone .ctr-popup button.stop';
+			var btnPlay = '.box-popupzone .ctr-popup button.play';
+
+			$('#slide-popupzone').slick({
+				slidesToShow: 1,
+				slidesToScroll: 1,
+				autoplay: true,
+				autoplaySpeed: 3000,
+				dots: true,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				fade: true,
+				prevArrow: $(".info-depart .arrows .prev"),
+				nextArrow: $(".info-depart .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+			$(btnStop).click(function(){
+				$(this).hide();
+				$(btnPlay).css('display','block');
+			 	$("#slide-popupzone").slick('slickPause');
+			});
+			$(btnPlay).click(function(){
+				$(this).hide();
+				$(btnStop).css('display','block');
+			 	$("#slide-popupzone").slick('slickPlay');
+			});
+		},
+		//NEWS 최신글 슬라이드
+		slideLatest:function(){
+			$('#slide-latest').slick({
+				slidesToShow: 4,
+				slidesToScroll: 1,
+				autoplay: false,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false, 
+				adaptiveHeight: true,
+				prevArrow: $(".latest .arrows .prev"),
+				nextArrow: $(".latest .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 950,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 560,
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+		},
+		//학과 소식 슬라이드
+		slideDepart:function(){
+			$('#slide-depart').slick({
+				slidesToShow: 1,
+				slidesToScroll: 1,
+				autoplay: false,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				fade: true,
+				adaptiveHeight: true,
+				prevArrow: $(".info-depart .arrows .prev"),
+				nextArrow: $(".info-depart .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+		},
+		//연암 User Menu슬라이드
+		slideUserMenu:function(){
+			$('#slide-user-menu1 ul').slick({
+				slidesToShow: 5,
+				slidesToScroll: 1,
+				autoplay: false,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				prevArrow: $("#slide-user-menu1 .arrows .prev"),
+				nextArrow: $("#slide-user-menu1 .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 990,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 5,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 500,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 400,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 350,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+
+			$('#slide-user-menu2 ul').slick({
+				slidesToShow: 5,
+				slidesToScroll: 1,
+				autoplay: false,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				prevArrow: $("#slide-user-menu2 .arrows .prev"),
+				nextArrow: $("#slide-user-menu2 .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 990,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 5,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 500,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 400,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 350,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+
+			$('#slide-user-menu3 ul').slick({
+				slidesToShow: 5,
+				slidesToScroll: 1,
+				autoplay: false,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				prevArrow: $("#slide-user-menu3 .arrows .prev"),
+				nextArrow: $("#slide-user-menu3 .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 990,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 5,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 500,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 400,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 350,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+		},
+		//하단배너
+		slideBanner:function(){
+			$('#slide-banner').slick({
+				slidesToShow: 8,
+				slidesToScroll: 1,
+				autoplay: true,
+				autoplaySpeed: 1500,
+				dots: false,
+				centerPadding: '0',
+				centerMode: false,
+				focusOnSelect: false,
+				prevArrow: $(".list-banner .arrows .prev"),
+				nextArrow: $(".list-banner .arrows .next"),
+				responsive: [
+					{
+						breakpoint: 1200,
+						settings: {
+							slidesToShow: 7,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 890,
+						settings: {
+							slidesToShow: 5,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 600,
+						settings: {
+							slidesToShow: 4,
+							slidesToScroll: 1
+						}
+					},
+					{
+						breakpoint: 400,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1
+						}
+					}
+				]
+			});
+		},
+		//상단으로
+		topGo:function(a){
+			$(a).click(function(){
+				$('html, body').animate({
+					scrollTop: $('body').offset().top
+				}, 500);
+			});
+		}
+	};
+
+	//게시판 최신글 클래스 토글
+	k2Func.setBoardLatest('.board-tab > a','.list_multi');
+
+	//연암 UserMenu 클래스 토글
+	k2Func.setUserMenu('.tab-user-menu','.pos-user-menu');
+
+	//SNS 클래스 토글
+	k2Func.setSnsShow('.tab-sns .fb','.con-sns');
+	k2Func.setSnsShow('.tab-sns .bg','.con-sns');
+	k2Func.setSnsShow('.tab-sns .is','.con-sns'); //2.28 인스타 추가
+	k2Func.setSnsShow('.tab-sns .youtube','.con-sns');
+	//비주얼 슬라이드
+	k2Func.slideVisual();
+
+	//팝업존 슬라이드
+	k2Func.slidePopupZone();
+
+	//News 슬라이드
+	k2Func.slideLatest();
+
+	//학과소식 슬라이드
+	k2Func.slideDepart();
+
+	//연암 UserMenu 슬라이드
+	k2Func.slideUserMenu();
+
+	//연암 하단배너 슬라이드
+	k2Func.slideBanner();
+	// stop, play 버튼
+	$('.slick-toggle').on('click', function() {
+		if($(this).hasClass("ing")) {
+			$('#slide-banner').slick('slickPause');
+			$(this).css("background-image","url('./images/banner_play.png')");
+			$(this).removeClass("ing");
+
+			$(this).find('span').text('배너 재생하기');
+		} else {
+			$('#slide-banner').slick('slickPlay');
+			$(this).css("background-image","url('./images/banner_stop.png')");
+			$(this).addClass("ing");
+
+			$(this).find('span').text('배너 멈추기');
+		}
+	});
+
+	//상단으로
+	k2Func.topGo('.btn_top_go');
+
+	//커스텀 스크롤바
+	$(".list-jump").niceScroll({
+		cursorcolor:"rgba(187,187,187,1)",
+		cursorwidth:"18px",
+		background:"rgba(208,208,208,1)",
+		cursorborder:"1px solid rgba(187,187,187,1)",
+		cursorborderradius:0,
+		cursoropacitymin:0.9,
+		autohidemode:'leave'
+	});
+
+	/*
+	$(".box-schedule .calendar ul").niceScroll({
+		cursorcolor:"rgba(224,224,224,1)",
+		cursorwidth:"10px",
+		cursorborder:"0px solid rgba(224,224,224,1)",
+		cursorborderradius:10,
+		cursoropacitymin:0.9,
+		autohidemode:'leave',
+		railpadding:{left:0,right:19,top:19,bottom:19}
+	});
+	*/
+	
+	$(".list-jump").removeAttr("tabindex");
+	$(".slick-slide").removeAttr("tabindex");
+
+	//$(".calendar > ul").removeAttr("tabindex");
+	// 20241101 웹접근성으로 스크롤 생기는 상황이면 아래 추가
+	if($('.box-schedule .calendar ul li').length>=6) {
+		$('.box-schedule .calendar ul').css('overflow-y', 'auto');
+		$('.box-schedule .calendar ul').attr('tabindex', 0);
+	}
+
+</script>
+
+
+
+
+<script type="text/javascript">
+$.ajax({
+	type:"POST",
+	url:"/user/weblogPost.do",
+	data:{
+		"pageKey":"kr_050501000000",
+		"pageUrl":"/WEB-INF/jsp/k2web/com/cop/restaurant/user_restaurant.jsp?id=kr_050501000000",
+		"siteId":"kr"
+	},
+	async:false,
+	cache:false
+});
+</script>
+
+</body>
+</html>
+
+
+
