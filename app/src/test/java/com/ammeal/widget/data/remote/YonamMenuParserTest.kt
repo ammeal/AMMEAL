@@ -44,6 +44,7 @@ class YonamMenuParserTest {
         assertEquals(1, sun.lunch.size)
         assertEquals(1, sun.dinner.size)
         assertFalse(sun.dinner.flatten().any { it.contains("쌀:국내산") || it.contains("치즈떡볶이") })
+        assertEquals("금주 치즈떡볶이 제공됩니다 드시러 오세요 :)", sun.notice)
     }
 
     @Test

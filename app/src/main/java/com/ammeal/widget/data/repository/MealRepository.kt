@@ -7,6 +7,9 @@ import com.ammeal.widget.data.remote.YonamMealService
 import com.ammeal.widget.data.remote.YonamMenuParser
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -70,8 +73,12 @@ class MealRepository(
             dataStore.saveMealCache(newCache)
             SyncResult.Success(newCache)
         } catch (e: Exception) {
-            val message = e.message?.takeIf { it.isNotBlank() }
-                ?: "식단 정보를 불러오지 못했습니다."
+            val message = when (e) {
+                is UnknownHostException,
+                is ConnectException,
+                is SocketTimeoutException -> "인터넷 연결이 불안정합니다. 연결 확인 후 새로고침해 주세요."
+                else -> e.message?.takeIf { it.isNotBlank() } ?: "식단 정보를 불러오지 못했습니다."
+            }
             val failedCache = existing.copy(
                 lastAttemptEpochMillis = nowMillis,
                 lastError = message

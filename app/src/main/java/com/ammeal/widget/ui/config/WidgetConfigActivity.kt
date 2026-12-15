@@ -86,15 +86,13 @@ class WidgetConfigActivity : ComponentActivity() {
                     palette = palette,
                     onConfirm = { selectedMode ->
                         lifecycleScope.launch {
+                            val todayStr = LocalDate.now().toString()
                             app.container.dataStore.saveWidgetConfig(
                                 glanceId.toString(),
                                 WidgetConfig(
                                     mode = selectedMode,
-                                    selectedDate = if (selectedMode == WidgetDisplayMode.WEEKLY) {
-                                        LocalDate.now().toString()
-                                    } else {
-                                        null
-                                    }
+                                    selectedDate = if (selectedMode == WidgetDisplayMode.WEEKLY) todayStr else null,
+                                    selectedDateSetOn = if (selectedMode == WidgetDisplayMode.WEEKLY) todayStr else null
                                 )
                             )
                             app.container.mealRepository.refreshCurrentWeek()

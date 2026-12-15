@@ -68,6 +68,7 @@ class YonamMenuParser {
         val breakfast = mutableListOf<MealCourse>()
         val lunch = mutableListOf<MealCourse>()
         val dinner = mutableListOf<MealCourse>()
+        val notices = mutableListOf<String>()
 
         var currentMeal: MealType? = null
         var remainingRows = 0
@@ -88,7 +89,7 @@ class YonamMenuParser {
                     ?.trim()
                     .orEmpty()
 
-                if (menuText.isNotBlank() && !isOriginOrNoticeRow(menuText)) {
+                if (menuText.isNotBlank() && !isOriginRow(menuText)) {
                     val items = menuText.split(",")
                         .map { it.replace("*", " ").replace(Regex("\\s+"), " ").trim() }
                         .filter { it.isNotEmpty() }
@@ -102,6 +103,15 @@ class YonamMenuParser {
                     }
                 }
                 remainingRows--
+            } else {
+                val extraText = row.selectFirst("td.left")
+                    ?.text()
+                    ?.replace('\u00A0', ' ')
+                    ?.trim()
+                    .orEmpty()
+                if (extraText.isNotBlank() && !isOriginRow(extraText)) {
+                    notices += extraText
+                }
             }
         }
 
@@ -110,7 +120,8 @@ class YonamMenuParser {
             dayOfWeekLabel = dayLabel,
             breakfast = breakfast,
             lunch = lunch,
-            dinner = dinner
+            dinner = dinner,
+            notice = notices.joinToString(" · ").takeIf { it.isNotBlank() }
         )
     }
 
@@ -152,8 +163,9 @@ class YonamMenuParser {
         return null
     }
 
-    private fun isOriginOrNoticeRow(text: String): Boolean {
+    private fun isOriginRow(text: String): Boolean {
         return text.startsWith("쌀:") ||
+            text.startsWith("쌀 :") ||
             text.startsWith("배추김치(") ||
             text.startsWith("두부류")
     }

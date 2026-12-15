@@ -93,10 +93,14 @@ class AmmealGlanceWidget : GlanceAppWidget() {
     }
 
     private fun resolveTargetDate(config: WidgetConfig): LocalDate {
-        if (config.mode == WidgetDisplayMode.WEEKLY && !config.selectedDate.isNullOrBlank()) {
-            return runCatching { LocalDate.parse(config.selectedDate) }.getOrDefault(LocalDate.now())
+        val today = LocalDate.now()
+        if (config.mode == WidgetDisplayMode.WEEKLY &&
+            config.selectedDateSetOn == today.toString() &&
+            !config.selectedDate.isNullOrBlank()
+        ) {
+            return runCatching { LocalDate.parse(config.selectedDate) }.getOrDefault(today)
         }
-        return LocalDate.now()
+        return today
     }
 }
 
@@ -153,6 +157,7 @@ private fun AmmealWidgetContent(
     ) {
         WidgetHeader(
             isCompact = isCompact,
+            isWeeklyMode = config.mode == WidgetDisplayMode.WEEKLY,
             targetDate = targetDate,
             cache = cache,
             themeMode = themeMode
@@ -189,25 +194,49 @@ private fun AmmealWidgetContent(
                 EmptyStateBox(message = "등록된 식단이 없습니다.", themeMode = themeMode)
             }
             isCompact -> {
-                CompactMealView(
-                    dailyMenu = dailyMenu,
-                    activeMeal = activeMeal,
-                    settings = settings
-                )
+                Column(modifier = GlanceModifier.fillMaxSize()) {
+                    Box(modifier = GlanceModifier.defaultWeight().fillMaxWidth()) {
+                        CompactMealView(
+                            dailyMenu = dailyMenu,
+                            activeMeal = activeMeal,
+                            settings = settings
+                        )
+                    }
+                    if (!dailyMenu.notice.isNullOrBlank()) {
+                        Spacer(modifier = GlanceModifier.height(4.dp))
+                        NoticeBanner(notice = dailyMenu.notice, themeMode = themeMode)
+                    }
+                }
             }
             isTall -> {
-                LargeMealListView(
-                    dailyMenu = dailyMenu,
-                    activeMeal = activeMeal,
-                    settings = settings
-                )
+                Column(modifier = GlanceModifier.fillMaxSize()) {
+                    Box(modifier = GlanceModifier.defaultWeight().fillMaxWidth()) {
+                        LargeMealListView(
+                            dailyMenu = dailyMenu,
+                            activeMeal = activeMeal,
+                            settings = settings
+                        )
+                    }
+                    if (!dailyMenu.notice.isNullOrBlank()) {
+                        Spacer(modifier = GlanceModifier.height(5.dp))
+                        NoticeBanner(notice = dailyMenu.notice, themeMode = themeMode)
+                    }
+                }
             }
             else -> {
-                MediumMealGridView(
-                    dailyMenu = dailyMenu,
-                    activeMeal = activeMeal,
-                    settings = settings
-                )
+                Column(modifier = GlanceModifier.fillMaxSize()) {
+                    Box(modifier = GlanceModifier.defaultWeight().fillMaxWidth()) {
+                        MediumMealGridView(
+                            dailyMenu = dailyMenu,
+                            activeMeal = activeMeal,
+                            settings = settings
+                        )
+                    }
+                    if (!dailyMenu.notice.isNullOrBlank()) {
+                        Spacer(modifier = GlanceModifier.height(4.dp))
+                        NoticeBanner(notice = dailyMenu.notice, themeMode = themeMode)
+                    }
+                }
             }
         }
     }
@@ -316,6 +345,7 @@ private fun SlimBarWidgetView(
 @Composable
 private fun WidgetHeader(
     isCompact: Boolean,
+    isWeeklyMode: Boolean,
     targetDate: LocalDate,
     cache: MealCache,
     themeMode: ThemeMode
@@ -355,7 +385,7 @@ private fun WidgetHeader(
                     ),
                     maxLines = 1
                 )
-                if (targetDate == LocalDate.now()) {
+                if (!isWeeklyMode && targetDate == LocalDate.now()) {
                     Spacer(modifier = GlanceModifier.width(5.dp))
                     Box(
                         modifier = GlanceModifier
@@ -426,12 +456,11 @@ private fun WeeklyNavBar(
             onClick = actionRunCallback<PrevDayAction>()
         )
         Spacer(modifier = GlanceModifier.defaultWeight())
-        if (!isCompact || targetDate != LocalDate.now()) {
+        if (targetDate == LocalDate.now()) {
             Box(
                 modifier = GlanceModifier
                     .background(ColorProvider(AmmealColors.Yellow))
                     .cornerRadius(6.dp)
-                    .clickable(actionRunCallback<TodayAction>())
                     .padding(horizontal = 10.dp, vertical = 3.dp)
             ) {
                 Text(
@@ -611,7 +640,8 @@ private fun CompactMealView(
                                     course = course,
                                     mainFontSp = 13.5f + textDelta,
                                     subFontSp = 12f + textDelta,
-                                    themeMode = themeMode
+                                    themeMode = themeMode,
+                                    highlightKeywords = settings.highlightKeywords
                                 )
                             }
                             if (idx < courses.lastIndex) {
@@ -743,7 +773,8 @@ private fun MealColumnCard(
                                 course = course,
                                 mainFontSp = 13f + textDelta,
                                 subFontSp = 11.5f + textDelta,
-                                themeMode = themeMode
+                                themeMode = themeMode,
+                                highlightKeywords = settings.highlightKeywords
                             )
                             if (idx < courses.lastIndex) {
                                 Spacer(modifier = GlanceModifier.height(5.dp))
@@ -803,7 +834,8 @@ private fun MealRowCard(
                     course = course,
                     mainFontSp = 14f + textDelta,
                     subFontSp = 12.5f + textDelta,
-                    themeMode = themeMode
+                    themeMode = themeMode,
+                    highlightKeywords = settings.highlightKeywords
                 )
                 if (idx < courses.lastIndex) {
                     Spacer(modifier = GlanceModifier.height(6.dp))
@@ -863,16 +895,55 @@ private fun MealBadge(
 }
 
 @Composable
+private fun NoticeBanner(
+    notice: String,
+    themeMode: ThemeMode
+) {
+    val bg = AmmealColors.glanceProvider(themeMode, AmmealColors.Light.softGreenBg, AmmealColors.Dark.softGreenBg)
+    val textColor = AmmealColors.glanceProvider(themeMode, AmmealColors.Light.primaryText, AmmealColors.Dark.primaryText)
+    Row(
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .background(bg)
+            .cornerRadius(8.dp)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "안내 · $notice",
+            style = TextStyle(
+                color = textColor,
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Medium
+            ),
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
 private fun ReadableCourseBlock(
     course: MealCourse,
     mainFontSp: Float,
     subFontSp: Float,
-    themeMode: ThemeMode
+    themeMode: ThemeMode,
+    highlightKeywords: String = ""
 ) {
     val items = course.cleanedItems()
     if (items.isEmpty()) return
 
-    val primaryText = AmmealColors.glanceProvider(themeMode, AmmealColors.Light.primaryText, AmmealColors.Dark.primaryText)
+    val keywords = highlightKeywords.split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+    val matched = keywords.isNotEmpty() && items.any { item ->
+        keywords.any { kw -> item.contains(kw, ignoreCase = true) }
+    }
+
+    val primaryText = if (matched) {
+        ColorProvider(AmmealColors.Green)
+    } else {
+        AmmealColors.glanceProvider(themeMode, AmmealColors.Light.primaryText, AmmealColors.Dark.primaryText)
+    }
     val mutedText = AmmealColors.glanceProvider(themeMode, AmmealColors.Light.mutedText, AmmealColors.Dark.mutedText)
 
     val mainDish = items.first()
@@ -880,7 +951,7 @@ private fun ReadableCourseBlock(
 
     Column(modifier = GlanceModifier.fillMaxWidth()) {
         Text(
-            text = mainDish,
+            text = if (matched) "★ $mainDish" else mainDish,
             style = TextStyle(
                 color = primaryText,
                 fontSize = mainFontSp.sp,

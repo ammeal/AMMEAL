@@ -44,13 +44,24 @@ class YonamMealService(
             .get()
             .build()
 
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                throw IOException("식단 페이지를 불러오지 못했습니다 (HTTP ${response.code})")
+        var lastException: IOException? = null
+        repeat(2) { attempt ->
+            try {
+                client.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        throw IOException("식단 페이지를 불러오지 못했습니다 (HTTP ${response.code})")
+                    }
+                    return@withContext response.body?.string()
+                        ?: throw IOException("식단 페이지 응답이 비어 있습니다")
+                }
+            } catch (e: IOException) {
+                lastException = e
+                if (attempt == 0) {
+                    kotlinx.coroutines.delay(1500)
+                }
             }
-            response.body?.string()
-                ?: throw IOException("식단 페이지 응답이 비어 있습니다")
         }
+        throw lastException ?: IOException("식단 페이지를 불러오지 못했습니다.")
     }
 
     companion object {

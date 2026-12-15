@@ -37,7 +37,8 @@ data class AppSettings(
     val lunchEndMinutes: Int = 14 * 60,
     val syncIntervalHours: Int = 6,
     val textScale: WidgetTextScale = WidgetTextScale.NORMAL,
-    val backgroundAlpha: WidgetBackgroundAlpha = WidgetBackgroundAlpha.SOLID
+    val backgroundAlpha: WidgetBackgroundAlpha = WidgetBackgroundAlpha.SOLID,
+    val highlightKeywords: String = ""
 )
 
 @Serializable
@@ -57,7 +58,8 @@ data class DailyMenu(
     val dayOfWeekLabel: String, // 월, 화, 수, 목, 금, 토, 일
     val breakfast: List<MealCourse> = emptyList(),
     val lunch: List<MealCourse> = emptyList(),
-    val dinner: List<MealCourse> = emptyList()
+    val dinner: List<MealCourse> = emptyList(),
+    val notice: String? = null
 ) {
     fun coursesFor(type: MealType): List<MealCourse> = when (type) {
         MealType.BREAKFAST -> breakfast

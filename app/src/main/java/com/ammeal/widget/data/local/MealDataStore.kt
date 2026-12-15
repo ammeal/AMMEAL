@@ -28,6 +28,7 @@ enum class WidgetDisplayMode {
 data class WidgetConfig(
     val mode: WidgetDisplayMode = WidgetDisplayMode.TODAY,
     val selectedDate: String? = null,
+    val selectedDateSetOn: String? = null,
     val selectedMealTab: MealType? = null,
     val selectedMealTabDate: String? = null
 )

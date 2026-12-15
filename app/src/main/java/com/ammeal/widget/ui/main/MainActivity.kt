@@ -1,7 +1,10 @@
 package com.ammeal.widget.ui.main
 
 import android.app.TimePickerDialog
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
@@ -25,9 +28,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +47,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
 import com.ammeal.widget.AmmealApplication
 import com.ammeal.widget.R
@@ -52,7 +59,13 @@ import com.ammeal.widget.data.model.WidgetTextScale
 import com.ammeal.widget.ui.theme.AmmealColors
 import com.ammeal.widget.ui.theme.AmmealPalette
 import com.ammeal.widget.ui.widget.AmmealGlanceWidget
+import com.ammeal.widget.ui.widget.AmmealWidget2x2Receiver
+import com.ammeal.widget.ui.widget.AmmealWidget3x2Receiver
+import com.ammeal.widget.ui.widget.AmmealWidget4x1Receiver
+import com.ammeal.widget.ui.widget.AmmealWidget4x2Receiver
+import com.ammeal.widget.ui.widget.AmmealWidgetReceiver
 import com.ammeal.widget.worker.MealSyncWorker
+import com.ammeal.widget.worker.WidgetScheduleReceiver
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -82,6 +95,22 @@ class MainActivity : ComponentActivity() {
                             intervalHours = next.syncIntervalHours,
                             replaceExisting = true
                         )
+                    }
+                    if (next.breakfastEndMinutes != settings.breakfastEndMinutes ||
+                        next.lunchEndMinutes != settings.lunchEndMinutes
+                    ) {
+                        val manager = GlanceAppWidgetManager(this@MainActivity)
+                        for (id in manager.getGlanceIds(AmmealGlanceWidget::class.java)) {
+                            val key = id.toString()
+                            val cfg = app.container.dataStore.getWidgetConfig(key)
+                            if (cfg.selectedMealTab != null) {
+                                app.container.dataStore.saveWidgetConfig(
+                                    key,
+                                    cfg.copy(selectedMealTab = null, selectedMealTabDate = null)
+                                )
+                            }
+                        }
+                        WidgetScheduleReceiver.scheduleNextUpdate(this@MainActivity, next)
                     }
                     AmmealGlanceWidget().updateAll(this@MainActivity)
                 }
@@ -279,6 +308,103 @@ private fun SettingsScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
+        // 3.5 관심 메뉴 키워드 강조
+        var keywordDraft by remember { mutableStateOf(settings.highlightKeywords) }
+        LaunchedEffect(settings.highlightKeywords) {
+            keywordDraft = settings.highlightKeywords
+        }
+        SectionTitle("관심 메뉴 강조", palette)
+        SettingsCard(palette) {
+            Text(
+                text = "좋아하는 메뉴 키워드 (쉼표로 구분)",
+                color = palette.primaryText,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "등록한 메뉴가 나오면 위젯에서 초록색 ★ 표시로 강조됩니다.",
+                color = palette.mutedText,
+                fontSize = 12.sp
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedTextField(
+                    value = keywordDraft,
+                    onValueChange = { keywordDraft = it },
+                    placeholder = { Text("예: 돈까스, 제육, 치킨", fontSize = 13.sp) },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = palette.primaryText,
+                        unfocusedTextColor = palette.primaryText,
+                        focusedBorderColor = AmmealColors.Green,
+                        unfocusedBorderColor = palette.divider
+                    ),
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(
+                    onClick = {
+                        onUpdateSettings(settings.copy(highlightKeywords = keywordDraft.trim()))
+                        Toast.makeText(context, "강조 키워드를 저장했습니다.", Toast.LENGTH_SHORT).show()
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AmmealColors.Green,
+                        contentColor = AmmealColors.Ivory
+                    )
+                ) {
+                    Text("저장", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        // 3.8 홈 화면에 위젯 바로 추가
+        SectionTitle("홈 화면에 위젯 바로 추가", palette)
+        SettingsCard(palette) {
+            Text(
+                text = "원하는 크기를 누르면 홈 화면에 바로 위젯을 배치할 수 있습니다.",
+                color = palette.mutedText,
+                fontSize = 12.5.sp
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            val presets = listOf(
+                "2×2 미니" to AmmealWidget2x2Receiver::class.java,
+                "3×2 콤팩트" to AmmealWidget3x2Receiver::class.java,
+                "4×1 바" to AmmealWidget4x1Receiver::class.java,
+                "4×2 가로" to AmmealWidget4x2Receiver::class.java,
+                "자유 크기" to AmmealWidgetReceiver::class.java
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                presets.take(3).forEach { (label, receiverCls) ->
+                    WidgetPinChip(label = label, palette = palette, modifier = Modifier.weight(1f)) {
+                        requestPinWidget(context, receiverCls)
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                presets.drop(3).forEach { (label, receiverCls) ->
+                    WidgetPinChip(label = label, palette = palette, modifier = Modifier.weight(1f)) {
+                        requestPinWidget(context, receiverCls)
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
         // 4. 데이터 동기화
         SectionTitle("데이터 동기화", palette)
         SettingsCard(palette) {
@@ -462,4 +588,45 @@ private fun formatTimestamp(epochMillis: Long?): String {
     return Instant.ofEpochMilli(epochMillis)
         .atZone(ZoneId.systemDefault())
         .format(formatter)
+}
+
+@Composable
+private fun WidgetPinChip(
+    label: String,
+    palette: AmmealPalette,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(10.dp),
+        color = palette.background,
+        border = BorderStroke(1.dp, palette.divider)
+    ) {
+        Box(
+            modifier = Modifier.padding(vertical = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "+ $label",
+                color = palette.primaryText,
+                fontSize = 12.5.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+private fun requestPinWidget(context: android.content.Context, receiverClass: Class<*>) {
+    val manager = AppWidgetManager.getInstance(context)
+    if (manager.isRequestPinAppWidgetSupported) {
+        val provider = ComponentName(context, receiverClass)
+        manager.requestPinAppWidget(provider, null, null)
+    } else {
+        Toast.makeText(
+            context,
+            "현재 런처에서는 직접 홈 화면 길게 누르기로 위젯을 추가해 주세요.",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
 }

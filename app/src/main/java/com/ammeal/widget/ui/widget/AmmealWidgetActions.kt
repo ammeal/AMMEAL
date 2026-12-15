@@ -68,10 +68,12 @@ class TodayAction : ActionCallback {
         val key = glanceId.toString()
         val current = app.container.dataStore.getWidgetConfig(key)
         val today = LocalDate.now()
+        val todayStr = today.toString()
         app.container.dataStore.saveWidgetConfig(
             key,
             current.copy(
-                selectedDate = today.toString(),
+                selectedDate = todayStr,
+                selectedDateSetOn = todayStr,
                 selectedMealTab = null,
                 selectedMealTabDate = null
             )
@@ -145,16 +147,21 @@ private suspend fun shiftSelectedDate(
     val app = context.applicationContext as AmmealApplication
     val key = glanceId.toString()
     val current = app.container.dataStore.getWidgetConfig(key)
-    val baseDate = current.selectedDate
-        ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-        ?: LocalDate.now()
+    val today = LocalDate.now()
+    val todayStr = today.toString()
+    val baseDate = if (current.selectedDateSetOn == todayStr && !current.selectedDate.isNullOrBlank()) {
+        runCatching { LocalDate.parse(current.selectedDate) }.getOrDefault(today)
+    } else {
+        today
+    }
     val nextDate = baseDate.plusDays(deltaDays)
 
     app.container.dataStore.saveWidgetConfig(
         key,
         current.copy(
             mode = WidgetDisplayMode.WEEKLY,
-            selectedDate = nextDate.toString()
+            selectedDate = nextDate.toString(),
+            selectedDateSetOn = todayStr
         )
     )
     // Update UI immediately before network fetch
